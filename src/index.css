@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ChefMind design tokens — premium orange & white.
+   Colors stored as raw RGB channels so Tailwind `<alpha-value>` works.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --c-primary: 234 88 12; /* orange-600  #EA580C */
+  --c-primary-fg: 255 255 255;
+  --c-primary-soft: 255 237 213; /* orange-100 #FFEDD5 */
+  --c-accent: 5 150 105; /* emerald-600 — "fresh/healthy" */
+  --c-accent-fg: 255 255 255;
+
+  --c-bg: 255 255 255;
+  --c-surface: 255 255 255;
+  --c-ink: 15 23 42; /* slate-900 */
+  --c-muted: 71 85 105; /* slate-600 */
+  --c-subtle: 148 163 184; /* slate-400 */
+  --c-line: 241 240 238; /* warm hairline */
+  --c-danger: 220 38 38;
+
+  color-scheme: light;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Jost', system-ui, sans-serif;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(255 247 237) 0%, transparent 60%),
+    rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-md px-5;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl
+      px-5 text-[15px] font-medium leading-none transition-all duration-200
+      active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-fg shadow-soft hover:brightness-105;
+  }
+  .btn-ghost {
+    @apply btn bg-primary-soft text-primary hover:bg-orange-200/70;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-surface text-ink hover:border-primary/40;
+  }
+
+  .chip {
+    @apply inline-flex select-none items-center gap-1.5 rounded-full border
+      border-line px-3.5 py-2 text-sm font-medium transition-colors;
+    min-height: 40px;
+    cursor: pointer;
+  }
+  .chip-on {
+    @apply border-transparent bg-primary text-primary-fg;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3.5
+      text-base text-ink placeholder:text-subtle outline-none transition
+      focus:border-primary/60 focus:ring-4 focus:ring-primary/10;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-muted;
+  }
+
+  /* Loading shimmer skeleton */
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-orange-50;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.65),
+      transparent
+    );
+  }
+}
+
+/* Hide scrollbars on horizontal chip rows but keep scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
